@@ -1,0 +1,59 @@
+{
+  "version": "v1",
+  "description": "Initial conservative scoring ruleset",
+
+  "scoring": {
+    "maxScore": 100,
+    "baseScore": 0
+  },
+
+  "rules": [
+    {
+      "id": "R_ENTITY_TYPE_MATCH",
+      "description": "Entity type matches expected category",
+      "condition": {
+        "field": "entity.type",
+        "operator": "EQUALS",
+        "value": "COMPANY"
+      },
+      "weight": 30,
+      "reason": "Entity type is COMPANY"
+    },
+    {
+      "id": "R_ITEM_CATEGORY_VALID",
+      "description": "Item category is allowed",
+      "condition": {
+        "field": "item.category",
+        "operator": "IN",
+        "value": ["A", "B", "C"]
+      },
+      "weight": 20,
+      "reason": "Item category is allowed"
+    },
+    {
+      "id": "R_VALUE_RANGE",
+      "description": "Declared value is within expected range",
+      "condition": {
+        "field": "item.value",
+        "operator": "BETWEEN",
+        "min": 1000,
+        "max": 100000
+      },
+      "weight": 25,
+      "reason": "Value within expected range"
+    }
+  ],
+
+  "confidence": {
+    "evidenceRules": [
+      {
+        "field": "attachments.count",
+        "operator": "GTE",
+        "value": 3,
+        "confidenceImpact": 0.2,
+        "reason": "Sufficient supporting documents"
+      }
+    ],
+    "maxConfidence": 1.0
+  }
+}

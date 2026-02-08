@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rules-scoring-engine
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/scoring?currentSchema=public
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+logging:
+  level:
+    root: INFO
+    com.qingfan.scoring: DEBUG
+
+# ====== Scoring Engine Configuration ======
+rules:
+  activeVersion: v1
+  file: classpath:rules/rules-v1.json
+
+# --- Demo API Key -> Tenant mapping ---
+app-keys:
+  map:
+    key-tenant-a: tenant-a
+    key-tenant-b: tenant-b
